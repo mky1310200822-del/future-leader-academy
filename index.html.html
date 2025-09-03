@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Future Leader Academy | Coaching for Class 9 & 10</title>
+  <meta name="description" content="Future Leader Academy (FLA) — Quality coaching for Classes 9 & 10 (CBSE/ICSE). Courses, batches, timetable, fees, demo classes and admissions." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <style>
+    :root{
+      --bg:#0b1020;          /* page background */
+      --card:#121935;        /* card background */
+      --muted:#9fb0d7;       /* muted text */
+      --text:#e7eeff;        /* primary text */
+      --brand:#00d4ff;       /* accent cyan */
+      --brand-2:#7cf7a7;     /* accent green */
+      --warn:#ffcc00;
+      --danger:#ff5b6e;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial;color:var(--text);background:radial-gradient(1200px 600px at 80% -10%,rgba(0,212,255,.15),transparent 60%),radial-gradient(900px 500px at 10% -5%,rgba(124,247,167,.12),transparent 60%),var(--bg)}
+    a{color:var(--brand);text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:auto;padding:0 20px}
+    .btn{display:inline-flex;gap:.6rem;align-items:center;padding:.9rem 1.1rem;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.04));backdrop-filter:blur(8px);color:var(--text);font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),#5cf);color:#012;}
+    .btn.success{background:linear-gradient(135deg,var(--brand-2),#b0ffcf);color:#032;}
+    .btn.outline{background:transparent}
+    .btn.small{padding:.6rem .8rem;font-size:.95rem}
+    .chip{display:inline-block;padding:.3rem .6rem;border-radius:999px;background:rgba(124,247,167,.15);border:1px solid rgba(124,247,167,.45);color:#bfffd8;font-weight:700;letter-spacing:.02em}
+
+    /* NAVBAR */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.75);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0}
+    .brand{display:flex;align-items:center;gap:.8rem;font-weight:900;letter-spacing:.2px}
+    .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#001B1F;font-weight:900;box-shadow:var(--shadow)}
+    .menu{display:flex;gap:1rem;align-items:center}
+    .menu a{padding:.55rem .8rem;border-radius:10px;color:var(--muted)}
+    .menu a:hover{background:rgba(255,255,255,.06);color:var(--text)}
+    .burger{display:none}
+
+    /* HERO */
+    .hero{padding:72px 0;background:radial-gradient(900px 400px at 75% 20%,rgba(0,212,255,.12),transparent 60%)}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
+    .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:.2rem 0 .6rem}
+    .hero p{color:var(--muted);font-size:1.05rem}
+    .hero-card{background:linear-gradient(160deg,rgba(124,247,167,.12),rgba(0,212,255,.12));border:1px solid rgba(255,255,255,.16);padding:1.2rem;border-radius:var(--radius);box-shadow:var(--shadow)}
+
+    /* SECTION */
+    section{padding:60px 0}
+    .sec-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}
+    .sec-head h2{margin:0;font-size:clamp(26px,3.5vw,36px)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.1);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card h3{margin:.2rem 0 0;font-size:1.2rem}
+    .muted{color:var(--muted)}
+
+    /* COURSE CARDS */
+    .course .meta{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0}
+    .course .price{font-weight:900;font-size:1.2rem;color:#c8fff0}
+
+    /* TIMETABLE */
+    .tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:12px}
+    .tab{padding:.5rem .8rem;border-radius:10px;border:1px solid rgba(255,255,255,.14);cursor:pointer;background:rgba(255,255,255,.04);color:var(--muted)}
+    .tab.active{background:linear-gradient(135deg,var(--brand),#5cf);color:#012;border:none}
+    table{width:100%;border-collapse:collapse;border-radius:14px;overflow:hidden}
+    th,td{padding:.8rem;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+    tr:hover td{background:rgba(255,255,255,.03)}
+
+    /* PRICING */
+    .price-card{position:relative}
+    .price-badge{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,var(--warn),#ffe082);color:#260;bordeR:0;padding:.25rem .5rem;border-radius:999px;font-weight:800;font-size:.8rem}
+    .amount{font-size:32px;font-weight:900}
+
+    /* FAQ */
+    .faq details{background:var(--card);border:1px solid rgba(255,255,255,.1);padding:14px;border-radius:14px}
+    .faq details+details{margin-top:10px}
+    .faq summary{cursor:pointer;font-weight:700}
+
+    /* CTA BAR */
+    .cta-bar{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:.6rem}
+    .cta-bar a{box-shadow:var(--shadow)}
+
+    /* FOOTER */
+    footer{padding:26px 0;border-top:1px solid rgba(255,255,255,.08);color:var(--muted)}
+
+    /* RESPONSIVE */
+    @media (max-width:900px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr 1fr}
+      .menu{display:none}
+      .burger{display:inline-flex}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">FLA</div>
+        <div>
+          <div style="font-weight:900; font-size:1.1rem;">Future Leader Academy</div>
+          <div style="font-size:.85rem;color:var(--muted);margin-top:-2px">Coaching for Class 9 & 10</div>
+        </div>
+      </div>
+      <div class="menu" id="menu">
+        <a href="#courses">Courses</a>
+        <a href="#timetable">Timetable</a>
+        <a href="#pricing">Fees</a>
+        <a href="#faculty">Faculty</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="btn small burger" id="burger" aria-label="Toggle navigation">? Menu</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="chip">Admissions Open • 2025</span>
+        <h1>Score Higher, Think Smarter — with FLA</h1>
+        <p>Structured coaching for CBSE/ICSE (Classes 9 & 10). Concept-first teaching, weekly tests, detailed analysis and doubt support.
+        </p>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.1rem">
+          <a class="btn primary" href="#admissions">Join a Free Demo</a>
+          <a class="btn outline" href="#pricing">See Fees & Batches</a>
+          <a class="btn success" href="tel:+91-9999999999">Call: +91-99999-99999</a>
+        </div>
+        <p class="muted" style="margin-top:.8rem">Run & Managed by <strong>Pushpraj Yadav</strong></p>
+      </div>
+      <div>
+        <div class="hero-card">
+          <h3 style="margin-top:0">This Week @ FLA</h3>
+          <ul class="muted" style="margin:0 0 10px 18px">
+            <li>Maths: Linear Equations revision + test</li>
+            <li>Biology: Life Processes diagrams practice</li>
+            <li>Physics/Chemistry: Alternate days (Numericals + Lab)</li>
+          </ul>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <a class="btn small" href="#timetable">View Timetable</a>
+            <a class="btn small" href="#contact">Ask a Doubt</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- COURSES -->
+  <section id="courses">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Our Courses</h2>
+        <a class="btn small" href="#admissions">Book Free Demo</a>
+      </div>
+      <div class="grid">
+        <article class="card course">
+          <div class="muted">Class 9 • CBSE/ICSE</div>
+          <h3>Foundation (Maths + Science + SST + English)</h3>
+          <div class="meta">
+            <span class="chip">4–5 days/week</span>
+            <span class="chip">Weekly Test</span>
+            <span class="chip">Notes & DPP</span>
+          </div>
+          <p class="muted">Focus on concepts, diagrams, NCRT coverage & PYQs with regular assignments.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.6rem">
+            <span class="price">Starting <span class="price">?1,299/mo</span></span>
+            <a class="btn small" href="#pricing">Batch Details</a>
+          </div>
+        </article>
+        <article class="card course">
+          <div class="muted">Class 10 • CBSE/ICSE</div>
+          <h3>Score Booster (Maths + Science)</h3>
+          <div class="meta">
+            <span class="chip">Target 95%+</span>
+            <span class="chip">Doubt Support</span>
+            <span class="chip">Full Syllabus</span>
+          </div>
+          <p class="muted">Crash + Regular hybrid plan, chapter-wise tests, paper solving and time-management drills.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.6rem">
+            <span class="price">Starting <span class="price">?1,499/mo</span></span>
+            <a class="btn small" href="#pricing">Batch Details</a>
+          </div>
+        </article>
+        <article class="card course">
+          <div class="muted">All • Add-On</div>
+          <h3>Doubt & Test Series</h3>
+          <div class="meta">
+            <span class="chip">Question Bank</span>
+            <span class="chip">OMR + Analytics</span>
+            <span class="chip">Parent Report</span>
+          </div>
+          <p class="muted">Join just for tests and structured doubt clearing. Ideal for school toppers.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.6rem">
+            <span class="price">From <span class="price">?499/mo</span></span>
+            <a class="btn small" href="#admissions">Enroll</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMETABLE -->
+  <section id="timetable">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Timetable</h2>
+        <div class="muted">Mon–Sat • Evening Batches</div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-day="mw">Mon–Wed</button>
+        <button class="tab" data-day="thu">Thu</button>
+        <button class="tab" data-day="fs">Fri–Sat</button>
+      </div>
+
+      <!-- MW -->
+      <div class="table-wrap" data-table="mw">
+        <table>
+          <thead>
+            <tr><th>Time</th><th>Class</th><th>Subject</th><th>Mode</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>3:00 – 4:00 pm</td><td>9</td><td>Maths</td><td>Offline</td></tr>
+            <tr><td>4:00 – 5:00 pm</td><td>9</td><td>Biology</td><td>Offline</td></tr>
+            <tr><td>5:00 – 6:00 pm</td><td>10</td><td>Physics / Chemistry (Alt.)</td><td>Offline</td></tr>
+            <tr><td>6:00 – 7:00 pm</td><td>10</td><td>—</td><td>Doubts/Test</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- THU -->
+      <div class="table-wrap" data-table="thu" hidden>
+        <table>
+          <thead>
+            <tr><th>Time</th><th>Class</th><th>Subject</th><th>Mode</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>5:00 – 6:00 pm</td><td>10</td><td>Physics</td><td>Offline</td></tr>
+            <tr><td>6:00 – 7:00 pm</td><td>10</td><td>Chemistry</td><td>Offline</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- FS -->
+      <div class="table-wrap" data-table="fs" hidden>
+        <table>
+          <thead>
+            <tr><th>Time</th><th>Class</th><th>Subject</th><th>Mode</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>5:00 – 6:00 pm</td><td>10</td><td>Physics (Fri) / Chemistry (Sat)</td><td>Offline</td></tr>
+            <tr><td>6:00 – 7:00 pm</td><td>—</td><td>Full Syllabus Test</td><td>Offline</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Fees & Batches</h2>
+        <div class="muted">Flexible monthly plans • Pay 1–5 date every month</div>
+      </div>
+      <div class="grid">
+        <div class="card price-card">
+          <span class="price-badge">Popular</span>
+          <h3>Class 9 Foundation</h3>
+          <p class="muted">Maths • Science • SST • English</p>
+          <div class="amount">?1,299<span style="font-size:.9rem;color:var(--muted)">/month</span></div>
+          <ul class="muted" style="margin-left:18px">
+            <li>4–5 classes/week</li>
+            <li>Weekly tests & analysis</li>
+            <li>Printed notes & DPP</li>
+          </ul>
+          <a class="btn" href="#admissions">Enroll Now</a>
+        </div>
+        <div class="card price-card">
+          <h3>Class 10 Score Booster</h3>
+          <p class="muted">Maths • Science</p>
+          <div class="amount">?1,499<span style="font-size:.9rem;color:var(--muted)">/month</span></div>
+          <ul class="muted" style="margin-left:18px">
+            <li>Concept + PYQ practice</li>
+            <li>OMR based tests</li>
+            <li>Doubt clearing desk</li>
+          </ul>
+          <a class="btn" href="#admissions">Enroll Now</a>
+        </div>
+        <div class="card price-card">
+          <h3>Test Series + Doubts</h3>
+          <p class="muted">Add-on for any class</p>
+          <div class="amount">?499<span style="font-size:.9rem;color:var(--muted)">/month</span></div>
+          <ul class="muted" style="margin-left:18px">
+            <li>Chapter/Full tests</li>
+            <li>Solution discussion</li>
+            <li>Parent progress report</li>
+          </ul>
+          <a class="btn" href="#admissions">Join Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACULTY -->
+  <section id="faculty">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Faculty</h2>
+        <div class="muted">Experienced teachers who love teaching</div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Pushpraj Yadav</h3>
+          <div class="muted">Director • Science</div>
+          <p class="muted">Known for crystal-clear concepts, smart notes and friendly doubt support.</p>
+        </div>
+        <div class="card">
+          <h3>Guest Faculty</h3>
+          <div class="muted">Mathematics</div>
+          <p class="muted">Olympiad style problem-solving and exam-oriented approach.</p>
+        </div>
+        <div class="card">
+          <h3>English/SST Mentor</h3>
+          <div class="muted">Communication + Writing</div>
+          <p class="muted">Grammar drills, map work, and presentation skills for boards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSIONS / FORM -->
+  <section id="admissions">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Admissions & Demo Class</h2>
+        <div class="muted">Fill the form — we’ll ping you on WhatsApp</div>
+      </div>
+      <div class="grid">
+        <form class="card" id="lead-form" onsubmit="return sendLead(event)">
+          <label>Student Name<br/>
+            <input required name="name" class="in" placeholder="Your full name" />
+          </label>
+          <label>Class<br/>
+            <select required name="cls" class="in">
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
+          </label>
+          <label>Phone (WhatsApp)
+            <input required name="phone" class="in" placeholder="10-digit number" pattern="[0-9]{10}" />
+          </label>
+          <label>Preferred Course
+            <select name="course" class="in">
+              <option>Foundation (Class 9)</option>
+              <option>Score Booster (Class 10)</option>
+              <option>Test Series + Doubts</option>
+            </select>
+          </label>
+          <label>Message
+            <textarea name="msg" class="in" rows="3" placeholder="Tell us your goal (eg. 95%+)"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Send on WhatsApp</button>
+          <p class="muted" style="margin:8px 0 0">By clicking, details will open in WhatsApp. No data is stored on this site.</p>
+        </form>
+        <div class="card">
+          <h3>Why FLA?</h3>
+          <ul class="muted" style="margin-left:18px">
+            <li>Small batches • Individual attention</li>
+            <li>Notes, DPP & weekly tests</li>
+            <li>Transparent fee & parent updates</li>
+          </ul>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <a class="btn" href="#timetable">View Timetable</a>
+            <a class="btn outline" href="#faq">Read FAQs</a>
+            <a class="btn success" download href="#" onclick="downloadBrochure();return false;">Download Brochure (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <div class="container">
+      <div class="sec-head"><h2>FAQs</h2><div></div></div>
+      <details>
+        <summary>Where is the institute located?</summary>
+        <p class="muted">Add your address here. Example: Near Main Market, [City], [Pin].</p>
+      </details>
+      <details>
+        <summary>What is the fee deposit rule?</summary>
+        <p class="muted">From this month, fees will be deposited in advance between 1st–5th of every month. Please deposit your fee on time.</p>
+      </details>
+      <details>
+        <summary>Do you offer demo classes?</summary>
+        <p class="muted">Yes. Book a free demo from the Admissions section.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Contact</h2>
+        <div class="muted">We’d love to help you choose the right batch</div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Phone & WhatsApp</h3>
+          <p><a href="tel:+91-9999999999">+91-99999-99999</a><br>
+             <a href="https://wa.me/919999999999" target="_blank">Chat on WhatsApp</a></p>
+          <h3>Address</h3>
+          <p class="muted">Add your full address here with landmark.</p>
+        </div>
+        <div class="card">
+          <h3>Google Map</h3>
+          <p class="muted">Paste your Google Maps embed code here:</p>
+          <div style="aspect-ratio:16/9;border:1px dashed rgba(255,255,255,.2);border-radius:12px;display:grid;place-items:center;color:var(--muted)">
+            Map Embed Placeholder
+          </div>
+        </div>
+        <div class="card">
+          <h3>Social</h3>
+          <p><a href="#">YouTube</a> • <a href="#">Instagram</a> • <a href="#">Facebook</a></p>
+          <p class="muted">Post short concept reels, toppers’ tips, and test analysis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING CTA -->
+  <div class="cta-bar" aria-label="quick actions">
+    <a class="btn success" href="https://wa.me/919999999999" target="_blank">WhatsApp</a>
+    <a class="btn" href="tel:+91-9999999999">Call</a>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap">
+      <div>© <span id="year"></span> Future Leader Academy. All rights reserved.</div>
+      <div>Designed for FLA • Built with ?</div>
+    </div>
+  </footer>
+
+  <style>
+    /* Small form/input styles kept near end for CSS specificity */
+    .in{width:100%;margin:.35rem 0 1rem;padding:.7rem .8rem;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--text)}
+    .in:focus{outline:2px solid var(--brand)}
+  </style>
+
+  <script>
+    // Mobile menu toggle
+    const burger=document.getElementById('burger');
+    const menu=document.getElementById('menu');
+    burger?.addEventListener('click',()=>{const v=window.getComputedStyle(menu).display;menu.style.display=(v==='none'?'flex':'none');});
+
+    // Tabs for timetable
+    const tabs=[...document.querySelectorAll('.tab')];
+    const tables=[...document.querySelectorAll('[data-table]')];
+    tabs.forEach(t=>t.addEventListener('click',()=>{
+      tabs.forEach(x=>x.classList.remove('active')); t.classList.add('active');
+      const k=t.getAttribute('data-day');
+      tables.forEach(tbl=>tbl.hidden = tbl.getAttribute('data-table')!==k);
+    }));
+
+    // WhatsApp lead sender
+    function sendLead(e){
+      e.preventDefault();
+      const f=e.target;
+      const data=Object.fromEntries(new FormData(f).entries());
+      const msg=`New Enquiry – FLA%0aName: ${encodeURIComponent(data.name)}%0aClass: ${encodeURIComponent(data.cls)}%0aCourse: ${encodeURIComponent(data.course)}%0aPhone: ${encodeURIComponent(data.phone)}%0aMsg: ${encodeURIComponent(data.msg||'-')}`;
+      const phone='919999999999'; // CHANGE to your WhatsApp number
+      const url=`https://wa.me/${phone}?text=${msg}`;
+      window.open(url,'_blank');
+      return false;
+    }
+
+    // Brochure (quickly generate a minimal PDF using a data URL)
+    function downloadBrochure(){
+      const title = 'Future Leader Academy – Courses & Fees';
+      const lines = [
+        'Admissions Open (2025)',
+        'Class 9 Foundation – ?1,299/mo',
+        'Class 10 Score Booster – ?1,499/mo',
+        'Test Series + Doubts – ?499/mo',
+        'Contact: +91-99999-99999',
+      ];
+      const doc = `\n%PDF-1.4\n1 0 obj <</Type /Catalog /Pages 2 0 R>> endobj\n2 0 obj <</Type /Pages /Kids [3 0 R] /Count 1>> endobj\n3 0 obj <</Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources <</Font <</F1 5 0 R>>>>>> endobj\n4 0 obj <</Length 2000>> stream\nBT /F1 20 Tf 60 780 Td (${title}) Tj T* 0 -30 Td (${lines.join(') Tj T* 0 -30 Td (')}) Tj ET\nendstream endobj\n5 0 obj <</Type /Font /Subtype /Type1 /BaseFont /Helvetica>> endobj\nxref\n0 6\n0000000000 65535 f \n0000000010 00000 n \n0000000060 00000 n \n0000000116 00000 n \n0000000325 00000 n \n0000000585 00000 n \ntrailer <</Size 6 /Root 1 0 R>>\nstartxref\n700\n%%EOF`;
+      const blob = new Blob([doc], {type:'application/pdf'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'FLA-Brochure.pdf';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
